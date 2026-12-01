@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { Fragment, useEffect, useRef, useState } from 'react'
 import {
   DAYS, DAY_LETTERS, NTH_LABELS, addDays, dayIndex, formatTime, getRule, newId, occursOn,
   repeatLabel, ruleLabel, shortDate, sortTasks, startOfWeek, subsOn, ymd,
@@ -630,7 +630,13 @@ export default function TodoBoard({ tasks, onAdd, onUpdate, onDelete, onSignOut 
               const key = ymd(date)
               const name = DAYS[dayIndex(date)]
               const isToday = key === todayKey
-              const dayTasks = tasks.filter((t) => occursOn(t, date)).sort(sortTasks)
+              // Finished tasks sink to the bottom of the column, in their own order,
+              // so only what's left to do shows up top.
+              const dayTasks = tasks.filter((t) => occursOn(t, date)).sort((a, b) => {
+                const aDone = a.done?.[key] ? 1 : 0
+                const bDone = b.done?.[key] ? 1 : 0
+                return aDone - bDone || sortTasks(a, b)
+              })
               return (
                 <section
                   key={key}
@@ -645,14 +651,17 @@ export default function TodoBoard({ tasks, onAdd, onUpdate, onDelete, onSignOut 
 
                   <DndContext sensors={sensors} collisionDetection={closestCenter} onDragEnd={(e) => reorder(dayTasks, e)}>
                   <SortableContext items={dayTasks.map((t) => t.id)} strategy={verticalListSortingStrategy}>
-                  {dayTasks.map((t) => {
+                  {dayTasks.map((t, idx) => {
                     const subs = subsOn(t, date)
                     const open = !collapsed.has(t.id)
                     const done = !!t.done?.[key]
                     const subsDone = subs.filter((s) => s.done?.[key]).length
                     const edit = () => setEditing({ id: t.id, date })
+                    const showDivider = done && idx > 0 && !dayTasks[idx - 1].done?.[key]
                     return (
-                      <SortableCard key={t.id} id={t.id}>
+                      <Fragment key={t.id}>
+                        {showDivider && <div className="todo-divider">Completed</div>}
+                        <SortableCard id={t.id}>
                         <div className={`todo-task todo-task--parent ${done ? 'todo-done' : ''}`}>
                           <Circle done={done} onClick={() => toggleTask(t, date, key)} label={`Mark ${t.title} ${done ? 'not done' : 'done'}`} />
                           <div className="todo-task-body">
@@ -690,7 +699,8 @@ export default function TodoBoard({ tasks, onAdd, onUpdate, onDelete, onSignOut 
                             )}
                           </>
                         )}
-                      </SortableCard>
+                        </SortableCard>
+                      </Fragment>
                     )
                   })}
                   </SortableContext>

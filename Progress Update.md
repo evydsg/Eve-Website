@@ -1088,7 +1088,7 @@ In the meantime, Stay Positive. 🌿
 **Vercel**
 - [x] Settings → Environment Variables: add the same two variables (Production + Preview)
 - [x] Merge the `todo-page` branch into main and push, then Vercel auto-deploys
-- [ ] Test on laptop and phone and confirm tasks sync between them
+- [x] Test on laptop and phone and confirm tasks sync between them
 
 ## November 25, 2026
 
@@ -1110,5 +1110,5 @@ In the meantime, Stay Positive. 🌿
 - "Could not find the 'rule' column" error: ran `notify pgrst, 'reload schema';` in the SQL Editor so Supabase picks up new columns (now part of `supabase/add-rule-column.sql`)
 
 ### 🔜 To Do Next
-- [ ] Test the live /todo on laptop and phone (sign-in link on iPhone, tasks syncing between devices)
+- [x] Test the live /todo on laptop and phone (sign-in link on iPhone, tasks syncing between devices)
 - [ ] Try another email and confirm it can't sign in

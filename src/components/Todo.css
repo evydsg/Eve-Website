@@ -158,6 +158,23 @@
 .todo-task-notes { white-space: pre-wrap; overflow-wrap: anywhere; }
 .todo-done .todo-task-title { color: var(--gray); text-decoration: line-through; }
 
+.todo-divider {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 2px 4px -2px;
+  font-size: 0.7rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--gray);
+}
+.todo-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: rgba(248,244,238,0.1);
+}
+
 .todo-circle {
   width: 18px;
   height: 18px;
