@@ -577,57 +577,116 @@ body {
 }
 
 /* ── TIKTOK ── */
-.tiktok-card { border-radius: 12px; overflow: hidden; }
-.tiktok-header { background-color: var(--red); padding: 60px 48px; }
-.tiktok-handle { font-size: 0.85rem; letter-spacing: 0.15em; color: var(--white); margin-bottom: 8px; }
-
-.tiktok-body {
-  background-color: var(--black);
-  padding: 48px 40px 64px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 48px;
+.videos {
+  padding: clamp(60px, 8vw, 100px) clamp(24px, 6vw, 80px);
+  scroll-margin-top: 88px;
 }
 
-.tiktok-title { font-size: 2.5rem; font-weight: 800; color: var(--white); margin: 0; }
+.tiktok-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 19rem);
+  align-items: center;
+  gap: clamp(24px, 6vw, 88px);
+  max-width: 1150px;
+  margin-inline: auto;
+  padding: clamp(24px, 5vw, 64px);
+  border: 1px solid rgba(212, 175, 122, 0.2);
+  border-radius: 16px;
+  background: var(--black-card);
+}
+
+.tiktok-label {
+  margin-bottom: 12px;
+  color: var(--champagne);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+}
+
+.tiktok-title {
+  font-size: clamp(2rem, 5vw, 4.5rem);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1.03;
+}
+
+.tiktok-description {
+  max-width: 34ch;
+  margin-top: 16px;
+  color: var(--champagne-light);
+  line-height: 1.6;
+}
+
+.tiktok-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 18px;
+  margin-top: 24px;
+}
+
+.tiktok-cta,
+.tiktok-video-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  font-weight: 700;
+}
 
 .tiktok-cta {
-  display: block;
-  background-color: var(--red);
+  padding: 10px 18px;
+  border-radius: 8px;
   color: var(--white);
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
+  background: var(--red);
   text-decoration: none;
-  padding: 20px 0;
-  width: 100%;
-  max-width: 440px;
-  text-align: center;
-  transition: background-color 0.2s ease;
 }
-
 .tiktok-cta:hover { background-color: #a00d24; }
-.tiktok-video-card iframe { width: 100%; height: 100%; border: none; }
-.tiktok-video-placeholder { width: 100%; height: 100%; background-color: var(--black); }
+.tiktok-video-link { color: var(--white); text-underline-offset: 3px; }
 
 .tiktok-video-card {
-  border: 1px solid rgba(212,175,122,0.15);
-  aspect-ratio: 9 / 16;
-  background-color: var(--black);
   width: 100%;
-  min-height: 550px;
+  max-width: 19rem;
+  aspect-ratio: 9 / 16;
+  justify-self: center;
+  border: 1px solid rgba(212, 175, 122, 0.25);
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--black);
 }
 
-.tiktok-grid {
+.tiktok-video-card iframe { display: block; width: 100%; height: 100%; border: 0; }
+
+.tiktok-load {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 32px;
   width: 100%;
-  max-width: 1150px;
-  margin: 0 auto;
+  height: 100%;
+  align-content: center;
+  justify-items: center;
+  gap: 12px;
+  padding: 12px;
+  border: 0;
+  background: radial-gradient(ellipse at 50% 40%, #4b121e, var(--black) 72%);
+  color: var(--white);
+  font: inherit;
+  font-weight: 700;
+  text-align: center;
 }
+
+.tiktok-play {
+  display: grid;
+  width: 3rem;
+  aspect-ratio: 1;
+  place-items: center;
+  border: 1px solid var(--champagne);
+  border-radius: 50%;
+  color: var(--champagne-light);
+}
+
+.tiktok-video-note { color: var(--champagne-light); font-size: 0.75rem; font-weight: 400; }
+.tiktok-load:hover .tiktok-play { background: var(--red); color: var(--white); }
+.videos :is(a, button):focus-visible { outline: 2px solid var(--champagne-light); outline-offset: 4px; }
+.videos .tiktok-load:focus-visible { outline-offset: -5px; }
 
 /* ── PINTEREST ── */
 .pinterest { background-color: var(--red); padding: 100px 80px; margin-top: 60px; }
@@ -1467,10 +1526,8 @@ body {
   .sp-gratitude-message { font-size: 15px; }
 
   /* ── TIKTOK ── */
-  .tiktok-header { padding: 40px 24px; }
-  .tiktok-body { padding: 32px 24px 48px; }
-  .tiktok-grid { grid-template-columns: 1fr; max-width: 320px; }
-  .tiktok-cta { max-width: 90%; }
+  .tiktok-card { grid-template-columns: minmax(0, 1fr); }
+  .videos { scroll-margin-top: 72px; }
 
   /* ── PINTEREST ── */
   .pinterest { padding: 60px 24px; }
