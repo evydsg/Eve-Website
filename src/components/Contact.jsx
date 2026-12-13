@@ -1,3 +1,6 @@
+const contactEmail = 'evelise@staypositiveapp.com';
+const emailLink = `mailto:${contactEmail}`;
+
 function Contact(){
     return (
         <section className ="contact-section" id= "contact" data-theme="dark">
@@ -13,11 +16,11 @@ function Contact(){
                 <br/>I'd love to hear from you.
             </p>
 
-            <a href="malito:evelisekguenda@gmail.com" className="contact-email">
-                evelisekguenda@gmail.com
+            <a href={emailLink} className="contact-email">
+                {contactEmail}
             </a>
 
-            <a href="malito:evelisekguenda@gmail.com" className="contact-btn">
+            <a href={emailLink} className="contact-btn">
                 SEND AN EMAIL
             </a>
 
