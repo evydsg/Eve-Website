@@ -1,0 +1,45 @@
+.portfolio-partnerships {
+  display: grid;
+  justify-items: center;
+  gap: clamp(1.75rem, 4vw, 2.5rem);
+  padding: clamp(3.5rem, 8vw, 7rem) 1.5rem;
+  background: linear-gradient(180deg, var(--black), var(--black-card));
+  color: var(--white);
+  text-align: center;
+  scroll-margin-top: 6rem;
+}
+
+.portfolio-partnerships h2 {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-style: italic;
+  font-weight: 800;
+  font-size: clamp(2.375rem, 6vw, 4rem);
+  line-height: 1.1;
+}
+
+.portfolio-partnerships__link {
+  display: block;
+  width: clamp(10rem, 38vw, 13rem);
+  padding: 0.75rem;
+  border: 1px solid var(--champagne);
+  border-radius: 50%;
+  background: var(--white);
+  line-height: 0;
+  cursor: pointer;
+}
+
+.portfolio-partnerships__link:hover {
+  background: var(--champagne-light);
+}
+
+.portfolio-partnerships__link:focus-visible {
+  outline: 2px solid var(--champagne-light);
+  outline-offset: 4px;
+}
+
+.portfolio-partnerships__link img {
+  display: block;
+  width: 100%;
+  height: auto;
+  cursor: inherit;
+}
