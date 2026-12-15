@@ -6,6 +6,7 @@ import About from './components/About.jsx'
 import Skills from './components/Skills.jsx'
 import Work from './components/Work.jsx'
 import Videos from './components/Videos.jsx'
+import { PastEvents, YouTube } from './components/PortfolioFeatures.jsx'
 import Pinterest from './components/Pinterest.jsx'
 import Partnerships from './components/Partnerships.jsx'
 import Contact from './components/Contact.jsx'
@@ -27,9 +28,11 @@ function Home() {
       <Hero/>
       <About/>
       <Work/>
+      <PastEvents/>
       <Staypositive/>
       <Skills/>
       <Videos/>
+      <YouTube/>
       <Pinterest/>
       <Partnerships/>
       <Contact/>
